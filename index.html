@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fcds experience</title>
+    <!-- Link main stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<body>
+    <!-- written by Adham  -->
+    <!-- Loading Screen -->
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">
+            <span>&lt;</span><span class="loader-text">FCDS</span><span>&gt;</span>
+        </div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+</div>
+    <!-- scroll progress bar -->
+    <div id="progressbar"></div>
+    <!-- Top navigation bar -->
+    <header id="navbar" class="navbar">
+        <a href="index.html" class="logo">
+            <!-- logo -->
+            <span class="brackets">&lt;</span>
+            <span class="fcds">FCDS</span>
+            <span class="experience">Experience</span>
+            <span class="brackets">&gt;</span>
+        </a>
+        <!-- nav links  -->
+        <nav>
+            <ul class="nav-links">
+                <li class="glowing_glorp"></li>
+
+                <li>
+                    <a href="#hero" title="Home">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                </li>
+
+                <li>
+    <a href="#" id="nav-blogs" title="Blogs">
+        <i class="fa-solid fa-book-open"></i>
+    </a>
+</li>
+
+                <li>
+                    <a href="dashboard.html" title="Dashboard">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="profile-button" title="Profile">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!-- light/dark mode  -->
+        <button id="theme_button" class="theme_button" title="change theme">
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+    <!-- written by hala -->
+    <!-- Profile Overlay -->
+    <div id="profile-overlay" hidden></div>
+
+    <!-- Profile Side Panel -->
+    <aside id="profile-drawer">
+
+        <!-- Close Button -->
+        <button id="close-profile" type="button">
+            &times;
+        </button>
+
+        <!-- Status Message -->
+        <div id="status-message" class="status-message hidden"></div>
+
+        <!-- Profile Information -->
+        <section class="profile-card">
+
+            <img id="profile-avatar" class="avatar" src="Images/default-avatar.png" alt="Author avatar" />
+
+            <div class="profile-info">
+
+                <h1 id="profile-name">Loading profile...</h1>
+
+                <p id="profile-username">@username</p>
+
+                <p id="profile-bio"></p>
+
+                <p id="profile-location"></p>
+
+            </div>
+
+            <div id="author-details" class="author-details">
+
+                <p>
+                    <strong>Role:</strong>
+                    <span id="author-role">-</span>
+                </p>
+
+                <p>
+                    <strong>Posts:</strong>
+                    <span id="author-posts-count">0</span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Articles -->
+        <!-- Articles -->
+        <section id="articles-section" class="profile-posts-section">
+
+            <!-- Search Articles -->
+            <input type="search" id="profile-search" placeholder="Search by tag or title..." />
+
+            <h2>Articles</h2>
+
+            <div id="user-posts" class="posts-grid">
+                <article class="article-card">
+                    <img src="" alt="" />
+                    <h3>Title</h3>
+                </article>
+
+            </div>
+
+        </section>
+
+    </aside>
+    <!-- written by Fatma  -->
+    <main>
+        <!-- Hero section with greeting, title, buttons, and code card -->
+        <section id="hero">
+    <div class="hero-content">
+        <p id="dynamic-greeting">Good evening, developers </p>
+        <h1>Code, Learn &amp; <span>Share</span> Your Journey</h1>
+        <p id="typing-text" class="small">A blogging platform built by computer science students,<br> for computer science students.
+            Read tutorials,<br> and learn more about your career </p>
+        <div class="hero-actions">
+    <a href="#" id="see-blogs-button" class="btn-primary">See our blogs</a>
+</div>
+    </div>
+</section>
+
+        <!-- Latest blogs section with search bar and dynamic list -->
+        
+
+        <!-- Feature cards section -->
+        <section id="why-Fcds-experience">
+    <h2>// Why FCDS experience?</h2>
+    <p>Everything you need to see .</p>
+    <div class="features-grid">
+        <article class="feature-card">
+            <h3>Code Snippets</h3>
+            <p>Shared tutorials and code that even your cat can understand.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Dashboard</h3>
+            <p>So you can see the page statistics .</p>
+        </article>
+    </div>
+</section>
+    </main>
+    <!-- written by hala  -->
+    <!-- Footer with copyright year -->
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img src="Images/fcds-logo.png" alt="FCDS Logo" />
+                </a>
+                <p class="footer-description">
+                    A developer blogging platform built by computer science students to share
+                    tutorials, technical notes, and real-world projects.
+                </p>
+            </div>
+            <!--code box-->
+                <div class="code-box">
+    <div class="code-header">
+        <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+        <span class="file-name">hallo.js</span>
+        <button type="button" id="copy-code-btn">Copy</button>
+    </div>
+    <pre><code id="code-snippet">let student = "ٍstudent from  FCDS";
+console.log("welcome " + student); <br> // Welcome to hell </code></pre>
+</div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#latest-blogs">Blogs</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Email</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year"></span> FCDS experience. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll back to top button -->
+    <button type="button" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <!-- Link main JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>
