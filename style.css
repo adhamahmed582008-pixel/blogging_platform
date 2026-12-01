@@ -1095,4 +1095,220 @@ body.light-mode #close-profile {
     width: 100%;
     margin: 0 auto;
 }
- 
+ /* hero section */
+#hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 110px 20px 60px;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+#hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 14px 0;
+}
+
+#hero h1 span {
+    color: #B197FC;
+}
+
+body.light-mode #hero h1 span {
+    color: #7045A0;
+}
+
+#hero .small {
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+
+/* hero buttons */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.btn-primary {
+    background: #B197FC;
+    color: #0d1117;
+}
+
+.btn-secondary {
+    background: rgba(20, 28, 40, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+body.light-mode .btn-primary {
+    background: #7045A0;
+    color: white;
+}
+
+body.light-mode .btn-secondary {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(80, 60, 110, 0.2);
+    color: #29213A;
+}
+
+/* code box */
+.code-box {
+    background: rgba(20, 28, 40, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.code-box pre {
+    color: #ffe53b;
+    font-size: 15px;
+    overflow-x: auto;
+}
+
+body.light-mode .code-box {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(80, 60, 110, 0.2);
+}
+
+body.light-mode .code-box pre {
+    color: #7651A8;
+}
+
+/* sections and search box */
+#latest-blogs,
+#why-Fcds-experience {
+    width: min(1152px, 90.7%);
+    margin: 0 auto;
+    padding: 93px 0;
+}
+
+#latest-blogs h2,
+#why-Fcds-experience h2 {
+    font-size: 32px;
+    color: #B197FC;
+    margin-bottom: 8px;
+}
+
+body.light-mode #latest-blogs h2,
+body.light-mode #why-Fcds-experience h2 {
+    color: #7045A0;
+}
+
+#blog-search {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 14px;
+    margin: 18px 0 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(20, 28, 40, 0.8);
+    color: white;
+    font-size: 15px;
+}
+
+body.light-mode #blog-search {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(80, 60, 110, 0.2);
+    color: #29213A;
+}
+
+/* cards */
+#blogs-container,
+.features-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.blog-card,
+.feature-card,
+#blogs-container > * {
+    width: 31%;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(20, 28, 40, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.blog-card h3,
+.feature-card h3,
+#blogs-container h3 {
+    color: #E6A817;
+    margin-bottom: 8px;
+}
+
+body.light-mode .blog-card,
+body.light-mode .feature-card,
+body.light-mode #blogs-container > * {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(80, 60, 110, 0.2);
+}
+
+body.light-mode .blog-card h3,
+body.light-mode .feature-card h3,
+body.light-mode #blogs-container h3 {
+    color: #7045A0;
+}
+
+/* hover */
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-3px);
+}
+
+.blog-card:hover,
+.feature-card:hover,
+#blogs-container > *:hover {
+    transform: translateY(-5px);
+    border-color: #B197FC;
+}
+
+body.light-mode .blog-card:hover,
+body.light-mode .feature-card:hover,
+body.light-mode #blogs-container > *:hover {
+    border-color: #7045A0;
+}
+
+/* screens */
+@media (max-width: 900px) {
+    .blog-card,
+    .feature-card,
+    #blogs-container > * {
+        width: 47%;
+    }
+}
+
+@media (max-width: 600px) {
+    #hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .blog-card,
+    .feature-card,
+    #blogs-container > * {
+        width: 100%;
+    }
+}
