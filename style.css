@@ -1312,3 +1312,65 @@ body.light-mode #blogs-container > *:hover {
         width: 100%;
     }
 }
+.features-grid,
+#blogs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-card,
+#blogs-container > * {
+    width: 31%;
+    padding: 20px;
+    background-color: rgba(20, 28, 40, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+}
+
+.feature-card h3,
+#blogs-container h3 {
+    color: #E6A817;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.feature-card p,
+#blogs-container p {
+    font-size: 15px;
+}
+
+.feature-card:hover,
+#blogs-container > *:hover {
+    border-color: #B197FC;
+}
+
+body.light-mode .feature-card,
+body.light-mode #blogs-container > * {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(80, 60, 110, 0.2);
+}
+
+body.light-mode .feature-card h3,
+body.light-mode #blogs-container h3 {
+    color: #7045A0;
+}
+
+body.light-mode .feature-card:hover,
+body.light-mode #blogs-container > *:hover {
+    border-color: #7045A0;
+}
+
+@media (max-width: 900px) {
+    .feature-card,
+    #blogs-container > * {
+        width: 47%;
+    }
+}
+
+@media (max-width: 600px) {
+    .feature-card,
+    #blogs-container > * {
+        width: 100%;
+    }
+}
