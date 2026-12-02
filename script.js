@@ -1,3 +1,4 @@
+
 // Loading screen
 // get item by its id 
 // add event load 
@@ -107,7 +108,7 @@ BackToTop.addEventListener("click", function () {
         behavior: "smooth"
     })
 })
-/* light and dark button (bonus) */ 
+/* light and dark button (bonus) */
 // get item by its id 
 const themeButton = document.getElementById("theme_button");
 
@@ -126,22 +127,22 @@ document.body.classList.toggle("light-mode", savedTheme === "light");
 // add event occur when clicking 
 themeButton.addEventListener("click", function () {
 
-// each click change the page theme 
-// as it look if class light-mode is found remove it 
-// if not add it 
+    // each click change the page theme 
+    // as it look if class light-mode is found remove it 
+    // if not add it 
     document.body.classList.toggle("light-mode");
 
-// contains check if it contains class or no 
-// found === true
-// no === false 
+    // contains check if it contains class or no 
+    // found === true
+    // no === false 
     const isLight = document.body.classList.contains("light-mode");
-// setItem store value inside localstorage 
-// if value === true store light
-// false store dark 
-    if(isLight === true ){
-        localStorage.setItem("theme","light")
-    }else{
-        localStorage.setItem("theme","dark")
+    // setItem store value inside localstorage 
+    // if value === true store light
+    // false store dark 
+    if (isLight === true) {
+        localStorage.setItem("theme", "light")
+    } else {
+        localStorage.setItem("theme", "dark")
     }
 
 
@@ -162,12 +163,12 @@ const closeProfile = document.getElementById("close-profile");
 // Open Profile
 
 profileButton.addEventListener("click", function (event) {
-// stop default actions  
+    // stop default actions  
     event.preventDefault();
-// add class to open to item called profileDrawer 
+    // add class to open to item called profileDrawer 
     profileDrawer.classList.add("open");
-// attribute .hidden hide item when it is true 
-// so false shows the item 
+    // attribute .hidden hide item when it is true 
+    // so false shows the item 
     profileOverlay.hidden = false;
 
 });
@@ -176,10 +177,10 @@ profileButton.addEventListener("click", function (event) {
 // Close Profile
 
 function hideProfile() {
-// remove is the opposite of add so it removes the class open from profileDrawer 
+    // remove is the opposite of add so it removes the class open from profileDrawer 
     profileDrawer.classList.remove("open");
-//  attribute .hidden hide item when it is true 
-// so true hide the item 
+    //  attribute .hidden hide item when it is true 
+    // so true hide the item 
     profileOverlay.hidden = true;
 
 }
@@ -222,7 +223,7 @@ if (typingElement) {
     const text = typingElement.textContent.trim();
     let index = 0;
     typingElement.textContent = "";
-    const time = setInterval(function() {
+    const time = setInterval(function () {
         if (index < text.length) {
             typingElement.textContent += text[index];
             index++;
@@ -252,3 +253,182 @@ if (copyButton && codeSnippet) {
             });
     });
 }
+
+// Drawing blog cards 
+/*
+renderList function takes 3 parameters container, blogs, emptyText
+container is the element that will contain the list of blogs
+blogs is an array of blog objects
+emptyText is the text to display when there are no blogs
+innertHTML let me change html inside a container 
+its empty so each time i search or show a blog it delete the old one first 
+so new one appears at top 
+blogs.length check if there is any blog or not
+if there is no blog create a p element and set its textContent to emptyText 
+container.appendChild(empty) add the p element to the container
+
+*/
+function renderList(container, blogs, emptyText) {
+    container.innerHTML = "";
+    if (blogs.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+    }
+    /*
+    its an array method that work mant times equal to the number of blogs
+    it create a new html item called articale and give it a class called article-card
+    add h3 element for title 
+    create a paragraph 
+    show the username and tag
+    template literal 
+    add what you want inside ${}
+    
+    */
+    blogs.forEach(blog => {
+        const card = document.createElement("article");
+        card.className = "article-card";
+
+        const title = document.createElement("h3");
+        title.textContent = blog.title;
+
+        const meta = document.createElement("p");
+        meta.textContent = `${blog.username} . ${blog.tag}`;
+
+        const excerpt = document.createElement("p");
+        // add title then info then content
+        card.append(title, info, content);
+        // add the card to the container
+        container.appendChild(card);
+    });
+}
+
+//  username or tag 
+// get item by its id then store it in a variable
+
+const homeSearch = document.getElementById("home-search-input");
+const homeResults = document.getElementById("home-search-results");
+/*
+loadBlogs() load the blogs from localStorage (if we did not know how to make it with json so i will use localStorage to store the blogs)
+filter just filter the blogs 
+b => make a new array 
+matchesQuery calls the function and i give it the written parameter b the blog object, homeSearch.value see what the user wrote then search for it in the username and tag
+then call the function renderList to show the blogs in the homeResults container and if there is no blog show "No blogs found."
+*/
+
+
+function renderHome() {
+    const blogs = loadBlogs().filter(b => matchesQuery(b, homeSearch.value, ["username", "tag"]));
+    renderList(homeResults, blogs, "No blogs found.");
+}
+// add event input so each time user write something it calls the function renderHome to show the blogs that match the search
+homeSearch.addEventListener("input", renderHome);
+
+//  Show and hide sections 
+// get item by its id then store it in a variable
+const latestBlogs = document.getElementById("latest-blogs");
+const writeSection = document.getElementById("write-blog");
+/*
+a function that takes an event as a parameter
+if event is true it prevent the default action of the event 
+writeSection.hidden === true hide the write section
+then call the function renderHome to show the blogs in the homeResults container
+then scroll to the latestBlogs section smoothly
+*/
+function showBlogs(event) {
+    if (event) event.preventDefault();
+    writeSection.hidden = true;
+    latestBlogs.hidden = false;
+    renderHome();
+    latestBlogs.scrollIntoView({ behavior: "smooth" });
+}
+/*
+a function that takes an event as a parameter
+do the opposite of the previous function
+*/
+function showWriteForm(event) {
+    if (event) event.preventDefault();
+    latestBlogs.hidden = true;
+    writeSection.hidden = false;
+    writeSection.scrollIntoView({ behavior: "smooth" });
+}
+/*
+get  a lot of elements by their id then add event click to them so when user click on them it calls the function showBlogs or showWriteForm
+*/
+document.getElementById("see-blogs-button").addEventListener("click", showBlogs);
+document.getElementById("nav-blogs").addEventListener("click", showBlogs);
+document.getElementById("write-blog-button").addEventListener("click", showWriteForm);
+document.getElementById("nav-write").addEventListener("click", showWriteForm);
+
+
+// Writing form for blogs 
+// get item by its id then store it in a variable
+/*
+add event submit to the form so when user click on publish it calls the function that takes an event as a parameter
+preventDefault() prevent the default action of the event
+get the value of the title, username, tag and content then trim it to remove any spaces before or after the text
+check if any of the fields is empty then show a message to fill in every field
+*/
+const blogForm = document.getElementById("blog-form");
+const formMessage = document.getElementById("blog-form-message");
+
+blogForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const title = document.getElementById("blog-title").value.trim();
+    const username = document.getElementById("blog-username").value.trim();
+    const tag = document.getElementById("blog-tag").value.trim().toLowerCase();
+    const content = document.getElementById("blog-content").value.trim();
+
+    if (!title || !username || !tag || !content) {
+        formMessage.textContent = "Please fill in every field.";
+        return;
+    }
+})
+
+
+
+// Dashboard Elements
+
+const dashboard = document.getElementById("dashboard");
+const dashboardButton = document.getElementById("nav-dashboard");
+const closeDashboard = document.getElementById("close-dashboard");
+
+const usersCount = document.getElementById("users-count");
+const blogsCount = document.getElementById("blogs-count");
+
+const closeWrite = document.getElementById("close-write");
+
+
+// Show Dashboard
+
+dashboardButton.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    writeSection.hidden = true;
+    latestBlogs.hidden = true;
+    dashboard.hidden = false;
+
+    dashboard.scrollIntoView({ behavior: "smooth" });
+});
+
+
+// Close Dashboard
+
+closeDashboard.addEventListener("click", function () {
+    dashboard.hidden = true;
+});
+
+
+// Close Write a Blog
+
+closeWrite.addEventListener("click", function () {
+    writeSection.hidden = true;
+});
+
+
+// Blogs Counter
+
+let totalBlogs = Number(localStorage.getItem("fcdsBlogCount")) || 0;
+
+blogsCount.textContent = totalBlogs;
+usersCount.textContent = 1;
