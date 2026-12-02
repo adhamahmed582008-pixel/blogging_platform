@@ -50,12 +50,16 @@
         <i class="fa-solid fa-book-open"></i>
     </a>
 </li>
-
+<li>
+    <a href="#" id="nav-write" title="Write a blog">
+        <i class="fa-solid fa-square-plus"></i>
+    </a>
+</li>
                 <li>
-                    <a href="dashboard.html" title="Dashboard">
-                        <i class="fa-solid fa-pen"></i>
-                    </a>
-                </li>
+    <a href="#dashboard" id="nav-dashboard" title="Dashboard">
+        <i class="fa-solid fa-chart-line"></i>
+    </a>
+</li>
                 <li>
                     <a href="#" id="profile-button" title="Profile">
                         <i class="fa-solid fa-user"></i>
@@ -87,24 +91,24 @@
         <!-- Profile Information -->
         <section class="profile-card">
 
-            <img id="profile-avatar" class="avatar" src="Images/default-avatar.png" alt="Author avatar" />
+            <img id="profile-avatar" class="avatar" src="Images/34da7b4c-bc36-43fa-abad-d7dd4ef15617_16x9_1200x676.webp" alt="Author avatar" />
 
             <div class="profile-info">
 
-                <h1 id="profile-name">Loading profile...</h1>
+                <h1 id="profile-name">Dr. Diaa Elawady</h1>
 
-                <p id="profile-username">@username</p>
+                <p id="profile-username">Diaa</p>
 
-                <p id="profile-bio"></p>
+                <p id="profile-bio">i am back and not a single chicken will stand a chance</p>
 
-                <p id="profile-location"></p>
+                <p id="profile-location">Cairo, Egypt</p>
 
             </div>
 
             <div id="author-details" class="author-details">
 
                 <p>
-                    <strong>Role:</strong>
+                    <strong>Role: chicken slayer </strong>
                     <span id="author-role">-</span>
                 </p>
 
@@ -118,23 +122,7 @@
         </section>
 
         <!-- Articles -->
-        <!-- Articles -->
         <section id="articles-section" class="profile-posts-section">
-
-            <!-- Search Articles -->
-            <input type="search" id="profile-search" placeholder="Search by tag or title..." />
-
-            <h2>Articles</h2>
-
-            <div id="user-posts" class="posts-grid">
-                <article class="article-card">
-                    <img src="" alt="" />
-                    <h3>Title</h3>
-                </article>
-
-            </div>
-
-        </section>
 
     </aside>
     <!-- written by Fatma  -->
@@ -148,12 +136,74 @@
             Read tutorials,<br> and learn more about your career </p>
         <div class="hero-actions">
     <a href="#" id="see-blogs-button" class="btn-primary">See our blogs</a>
+    <a href="#" id="write-blog-button" class="btn-primary">Write a blog</a>
 </div>
     </div>
 </section>
+<section id="write-blog" class="box" hidden>
+    <button type="button" class="close-section" id="close-write">×</button>
+    <h2>Write a blog</h2>
+    <form id="blog-form" novalidate>
+        <label for="blog-title">Title </label>
+        <input type="text" id="blog-title" maxlength="20" required  placeholder="Enter blog title"/>
 
+        <label for="blog-username">Username</label>
+        <input type="text" id="blog-username" maxlength="20" required  placeholder="Enter username"/>
+
+        <label for="blog-tag">Tag</label>
+        <input type="text" id="blog-tag" maxlength="20" required  placeholder="Enter blog tag"/>
+
+        <label for="blog-content">Content</label>
+        <textarea id="blog-content" rows="10" required  placeholder="Enter blog content"></textarea>
+
+        <p id="blog-form-message" role="status"></p>
+
+        <button type="submit" class="btn-primary">Publish</button>
+        <button type="button" id="cancel-blog" class="btn-secondary">Cancel</button>
+    </form>
+</section>
+<section id="dashboard" class="box dashboard-section" hidden>
+
+    <button type="button" class="close-section" id="close-dashboard">×</button>
+
+    <h2>Dashboard</h2>
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-card">
+            <h3>Users</h3>
+            <p id="users-count">1</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Blogs</h3>
+            <p id="blogs-count">0</p>
+        </div>
+
+    </div>
+
+</section>
         <!-- Latest blogs section with search bar and dynamic list -->
-        
+        <section id="latest-blogs" class="box" hidden>
+    <h2>Latest blogs</h2>
+    <input type="search" id="home-search-input"
+        placeholder="Search by tag or username..." />
+    <div id="home-search-results" class="posts-grid"></div>
+</section>
+<!--code box-->
+                <div class="code-box">
+    <div class="code-header">
+        <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+        <span class="file-name">hallo.js</span>
+        <button type="button" id="copy-code-btn">Copy</button>
+    </div>
+    <pre><code id="code-snippet">let student = "student from  FCDS";
+console.log("welcome " + student); <br> // Welcome to hell </code></pre>
+</div>
 
         <!-- Feature cards section -->
         <section id="why-Fcds-experience">
@@ -170,6 +220,9 @@
         </article>
     </div>
 </section>
+<a href="#" id="nav-dashboard" title="Dashboard">
+    <i class="fa-solid fa-chart-line"></i>
+</a>
     </main>
     <!-- written by hala  -->
     <!-- Footer with copyright year -->
@@ -185,20 +238,7 @@
                     tutorials, technical notes, and real-world projects.
                 </p>
             </div>
-            <!--code box-->
-                <div class="code-box">
-    <div class="code-header">
-        <div class="window-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-        </div>
-        <span class="file-name">hallo.js</span>
-        <button type="button" id="copy-code-btn">Copy</button>
-    </div>
-    <pre><code id="code-snippet">let student = "ٍstudent from  FCDS";
-console.log("welcome " + student); <br> // Welcome to hell </code></pre>
-</div>
+            
 
             <div class="footer-links">
                 <h3>Quick Links</h3>
