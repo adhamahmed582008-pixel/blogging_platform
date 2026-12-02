@@ -392,6 +392,7 @@ show is a class add by js
 #back-to-top:hover {
     transform: translateY(-5px);
 }
+
 /*
 Loading Screen
 */
@@ -437,6 +438,7 @@ Loading Screen
     border-radius: 4px;
     overflow: hidden;
 }
+
 /*
 animation is the call of the loading screen so keyframes work 
 */
@@ -446,6 +448,7 @@ animation is the call of the loading screen so keyframes work
     background: linear-gradient(90deg, #00f0ff, #34d399);
     animation: loader-fill 1.5s ease-in-out forwards;
 }
+
 /*
 item will start with a width then it increase till reach 100%
 */
@@ -454,13 +457,17 @@ item will start with a width then it increase till reach 100%
         width: 100%;
     }
 }
+
 /*
 gives a pulse effect as if item is appears then disappears 
 */
 @keyframes loader-pulse {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 1;
     }
+
     50% {
         opacity: 0.4;
     }
@@ -1095,75 +1102,106 @@ body.light-mode #close-profile {
     width: 100%;
     margin: 0 auto;
 }
- /* hero section */
-#hero {
-    min-height: 80vh;
+
+/*
+Writing a blog form
+*/
+#blog-form {
+    max-width: 720px;
+    margin: 0 auto;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 110px 20px 60px;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 28px 24px;
 }
 
-.hero-content {
-    max-width: 780px;
+/*
+label target every item inside blog-form
+*/
+#blog-form label {
+    font-size: 0.95rem;
+    color: #34d399;
+    margin-top: 6px;
 }
 
-#hero h1 {
-    font-size: 46px;
-    line-height: 1.2;
-    margin: 14px 0;
+/*
+input and textarea target every input and textarea inside blog-form
+inherit means that it takes the font from the parent (blog-form)
+*/
+#blog-form input,
+#blog-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font: inherit;
+    outline: none;
 }
 
-#hero h1 span {
-    color: #B197FC;
+/*
+Focus states for input and textarea (pseudo-class) works when user click on them
+*/
+#blog-form input:focus,
+#blog-form textarea:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
 }
 
-body.light-mode #hero h1 span {
-    color: #7045A0;
+/*
+Textarea 
+resize vertical means that user can resize it only vertically not horizontally
+*/
+#blog-form textarea {
+    resize: vertical;
 }
 
-#hero .small {
-    font-size: 16px;
-    margin-bottom: 24px;
+#blog-form-message {
+    min-height: 1.5em;
+    color: #34d399;
 }
 
-/* hero buttons */
-.hero-actions {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
-.btn-primary,
-.btn-secondary {
-    padding: 10px 20px;
-    border-radius: 12px;
-    font-weight: bold;
-    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
-}
-
-.btn-primary {
-    background: #B197FC;
-    color: #0d1117;
-}
-
-.btn-secondary {
-    background: rgba(20, 28, 40, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+#blog-form button {
+    margin-top: 8px;
+    margin-right: 12px;
+    border: none;
+    cursor: pointer;
+    font: inherit;
     color: white;
 }
 
-body.light-mode .btn-primary {
-    background: #7045A0;
-    color: white;
+/* Light mode */
+body.light-mode #blog-form {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
 }
 
-body.light-mode .btn-secondary {
-    background: rgba(255, 255, 255, 0.8);
-    border-color: rgba(80, 60, 110, 0.2);
+body.light-mode #blog-form input,
+body.light-mode #blog-form textarea {
+    background: #ffffff;
     color: #29213A;
+}
+
+/* Publish button: the word Publish */
+#blog-form button[type="submit"] {
+    color: #ffffff;
+    background: #059669;
+}
+
+/* Cancel button: the word "Cancel" */
+#cancel-blog {
+    color: #750707;
+    background: cyan
+}
+
+#cancel-blog.light-mode {
+    background: black
 }
 
 /* code box */
@@ -1239,7 +1277,7 @@ body.light-mode #blog-search {
 
 .blog-card,
 .feature-card,
-#blogs-container > * {
+#blogs-container>* {
     width: 31%;
     padding: 20px;
     border-radius: 14px;
@@ -1257,7 +1295,7 @@ body.light-mode #blog-search {
 
 body.light-mode .blog-card,
 body.light-mode .feature-card,
-body.light-mode #blogs-container > * {
+body.light-mode #blogs-container>* {
     background: rgba(255, 255, 255, 0.8);
     border-color: rgba(80, 60, 110, 0.2);
 }
@@ -1276,22 +1314,23 @@ body.light-mode #blogs-container h3 {
 
 .blog-card:hover,
 .feature-card:hover,
-#blogs-container > *:hover {
+#blogs-container>*:hover {
     transform: translateY(-5px);
     border-color: #B197FC;
 }
 
 body.light-mode .blog-card:hover,
 body.light-mode .feature-card:hover,
-body.light-mode #blogs-container > *:hover {
+body.light-mode #blogs-container>*:hover {
     border-color: #7045A0;
 }
 
 /* screens */
 @media (max-width: 900px) {
+
     .blog-card,
     .feature-card,
-    #blogs-container > * {
+    #blogs-container>* {
         width: 47%;
     }
 }
@@ -1308,10 +1347,11 @@ body.light-mode #blogs-container > *:hover {
 
     .blog-card,
     .feature-card,
-    #blogs-container > * {
+    #blogs-container>* {
         width: 100%;
     }
 }
+
 .features-grid,
 #blogs-container {
     display: flex;
@@ -1320,7 +1360,7 @@ body.light-mode #blogs-container > *:hover {
 }
 
 .feature-card,
-#blogs-container > * {
+#blogs-container>* {
     width: 31%;
     padding: 20px;
     background-color: rgba(20, 28, 40, 0.8);
@@ -1341,12 +1381,12 @@ body.light-mode #blogs-container > *:hover {
 }
 
 .feature-card:hover,
-#blogs-container > *:hover {
+#blogs-container>*:hover {
     border-color: #B197FC;
 }
 
 body.light-mode .feature-card,
-body.light-mode #blogs-container > * {
+body.light-mode #blogs-container>* {
     background-color: rgba(255, 255, 255, 0.85);
     border-color: rgba(80, 60, 110, 0.2);
 }
@@ -1357,20 +1397,328 @@ body.light-mode #blogs-container h3 {
 }
 
 body.light-mode .feature-card:hover,
-body.light-mode #blogs-container > *:hover {
+body.light-mode #blogs-container>*:hover {
     border-color: #7045A0;
 }
 
 @media (max-width: 900px) {
+
     .feature-card,
-    #blogs-container > * {
+    #blogs-container>* {
         width: 47%;
     }
 }
 
 @media (max-width: 600px) {
+
     .feature-card,
-    #blogs-container > * {
+    #blogs-container>* {
         width: 100%;
     }
+}
+
+/* Dashboard and Write Blog */
+
+.dashboard-section,
+#write-blog {
+    position: relative;
+}
+
+.close-section {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.close-section:hover {
+    color: #a855f7;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.dashboard-card {
+    padding: 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+}
+
+.dashboard-card h3 {
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    font-size: 35px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+@media (max-width: 600px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 
+CODE BOX 
+*/
+
+.code-box {
+    width: min(380px, calc(100% - 30px));
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    margin: 40px auto;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px;
+
+    background: rgba(20, 28, 40, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+
+    overflow: hidden;
+}
+
+/* Code Header */
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Three Window Dots */
+
+.window-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.red {
+    background: #ff5f57;
+}
+
+.dot.yellow {
+    background: #febc2e;
+}
+
+.dot.green {
+    background: #28c840;
+}
+
+/* File Name */
+
+.file-name {
+    color: #b197fc;
+    font-size: 14px;
+}
+
+/* Copy Button */
+
+#copy-code-btn {
+    padding: 5px 12px;
+    border: 1px solid #b197fc;
+    border-radius: 7px;
+
+    background: transparent;
+    color: white;
+
+    cursor: pointer;
+}
+
+/* Code Content */
+
+.code-box pre {
+    flex: 1;
+    min-height: 0;
+
+    overflow: auto;
+    white-space: pre;
+
+    color: #ffe53b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Light Mode */
+
+body.light-mode .code-box {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(80, 60, 110, 0.2);
+}
+
+body.light-mode .code-box pre {
+    color: #7651a8;
+}
+
+body.light-mode #copy-code-btn {
+    color: #7045a0;
+}
+
+
+/* 
+FEATURES - INDEPENDENT DESIGN
+*/
+
+#why-Fcds-experience .features-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    width: min(800px, 90%);
+    margin: 35px auto;
+}
+
+/* Feature Cards */
+
+#why-Fcds-experience .feature-card {
+    width: 100%;
+
+    padding: 30px;
+
+    background: rgba(20, 28, 40, 0.85);
+
+    border: 1px solid rgba(177, 151, 252, 0.3);
+    border-radius: 18px;
+
+    text-align: center;
+
+    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+#why-Fcds-experience .feature-card h3 {
+    color: #b197fc;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+#why-Fcds-experience .feature-card p {
+    font-size: 15px;
+    color: #d1d5db;
+}
+
+#why-Fcds-experience .feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #b197fc;
+}
+
+/* Feature Cards - Light Mode */
+
+body.light-mode #why-Fcds-experience .feature-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(112, 69, 160, 0.25);
+}
+
+body.light-mode #why-Fcds-experience .feature-card h3 {
+    color: #7045a0;
+}
+
+body.light-mode #why-Fcds-experience .feature-card p {
+    color: #514267;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    #why-Fcds-experience .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* 
+   DASHBOARD - INDEPENDENT DESIGN
+*/
+
+.dashboard-section {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 45px 30px;
+
+    background: rgba(20, 28, 40, 0.9);
+
+    border: 1px solid rgba(177, 151, 252, 0.3);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.dashboard-section h2 {
+    color: #b197fc;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card {
+    background: rgba(177, 151, 252, 0.08);
+    border: 1px solid rgba(177, 151, 252, 0.3);
+    border-radius: 15px;
+
+    padding: 30px;
+}
+
+.dashboard-card h3 {
+    color: #d1d5db;
+}
+
+.dashboard-card p {
+    color: #b197fc;
+}
+
+/* Dashboard Light Mode */
+
+body.light-mode .dashboard-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(112, 69, 160, 0.3);
+}
+
+body.light-mode .dashboard-section h2 {
+    color: #7045a0;
+}
+
+body.light-mode .dashboard-card {
+    background: rgba(112, 69, 160, 0.06);
+    border-color: rgba(112, 69, 160, 0.25);
+}
+
+body.light-mode .dashboard-card h3 {
+    color: #514267;
+}
+
+body.light-mode .dashboard-card p {
+    color: #7045a0;
 }
