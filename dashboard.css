@@ -1,0 +1,317 @@
+  /*fonts&colors*/
+  :root{
+    --background:#0b0f17;
+    --surface:rgba(17, 24, 39, 0.85);
+    --field-bg:#0d1117;
+--border: #243044;
+  --text: #e6edf3;
+  --muted: #9aa4b2;
+  --accent: #3fb950;
+  --accent-hover: #56d364;
+  --blue: #58a6ff;
+  --danger: #f85149;
+  --font: 'Poppins', sans-serif;
+}
+/* تظبيط المساحة والفراغات وابعاد الشاشة*/
+ * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/*  علشان لما ننقل من حتة لحتة في الصفحة*/
+html {
+  scroll-behavior: smooth;
+}
+
+/* الاتريبيوتس الهيدن تفضل هيدن */
+[hidden] {
+  display: none !important;
+}
+body{
+    font-family: var(--font);
+    background-color: var(--background);
+    color:var(--text);
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+a{
+    /*اللينك نفس اللون بتاع الكلام*/
+    color:inherit;
+    /*نشيل الخط تحت اللينك*/
+    text-decoration: none;
+}
+/*مسح النقط */
+ul {
+  list-style: none;
+}
+header{
+    position: relative;
+    display: flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 18px 5%;
+    border: bottom 1px solid var(--border);
+    background:rgba(11,15,23,0.8);
+}
+/*لوجو الموقع العادي*/
+.logo {
+    /* الخط bold*/
+  font-weight: 700;
+  /*  الخط اكبر */
+  font-size: 1.15rem;
+}
+/*الكاب*/
+.logo i {
+    /* لون الكاب*/
+  color: var(--accent);
+}
+/*رص اللينكات الي فوق بالعرض*/
+.nav ul {
+  display: flex;
+  gap: 28px;
+}
+/*لون اللينكات رصاصي*/
+.nav a{
+    color:var(--muted);
+    font-weight: 500;
+transition: color 0.2s;
+ }
+
+ .nav a:hover
+ .nav a.active
+ {
+  background: var(--accent-hover);
+}
+ 
+ /*تظبيط الابعاد تكون في النص والمسافات متساوية*/
+ .dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 20px 60px;
+}
+/* بتظبط مسافات بين الكروت */
+.page-heading {
+  margin-bottom: 28px;
+}
+/*كلمة الداش بورد */
+.page-heading h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+/*الكلام الي تحتيها رصاصي*/
+.page-heading p {
+  color: var(--muted);
+}
+/*نقسم لجدول فيه جزئين متساوين */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+  margin-bottom: 24px;
+}
+/*نخلي الكاردس بالعرض وفي نص ونظبط المسافة واللون والحدود بتاعت الكارد*/
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px;
+}
+/*ايكونز الكاردز*/
+.stat-icon {
+  font-size:1.8rem;
+  color:var(--blue);
+}
+/* حجم ولون وسمك الكلام جوا الكاردز*/
+.stat-card h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+/* حجم وسمك ولون الارقام بتاعت الاحصائيات جوا الكاردز*/
+.stat-card p {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+/*توحيد لشكل كل الديفز والفورمز الي كتبنا فيهم
+ كلاس كارد + بيغير لونهم ويعملهم بوردرز */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+/* جوا الكاردزh2  تغيير حجم ولون */
+.card h2 {
+  font-size: 1.1rem;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+/*مسافة فاضية ويظبط الدنيا بين كل خانة والتانية*/
+.form-group {
+  margin-bottom: 18px;
+}
+/*تغيير العناصر من inline ل block + تظبيط مسافة + خط + لون */
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+/*نديهم نفس الشكل*/
+input,
+select,
+textarea {
+    /*ياخدوا ماية في الماية من حجم الكارت*/
+  width: 100%;
+  /* بنوسع الخانات بتاعت الانبوت*/
+  padding: 12px 14px;
+  background: var(--field-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  /*بوردر للمربعات الي بنكتب فيها*/
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/*تظبيط ال placeholder بتاعت الانبوت والتيكست */
+input::placeholder,
+textarea::placeholder {
+  color: #6b7686;
+}
+/*بيخلي في اطار اخضر لما الشخص بيجي يكتب*/
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  
+}
+/*تحكم في شكل التيكست اريا من غير ما يبوظ*/
+textarea {
+  resize: vertical;
+}
+/*رسالة الايرور الي بتظهر لما اليوزر بيسيب الفورمز فاضية */
+.error {
+  display: block;
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+/* تنسيق زراير البوستس */
+.form-action {
+  display: flex;
+  /*علشان الموبايل*/
+  flex-wrap: wrap;
+  /*مسافة بينهم*/
+  gap: 12px;
+}
+/* هجيلك تاني*/.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+/*لون الزراير اخضر*/
+.btn-primary {
+  background: var(--accent);
+  color: #04120a;
+}
+/* لما الماوس يدوس عليه يغير اللون حاجة بسيطة*/
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+/*زرار الكانسل*/
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+/*الماوس يقف على زرار الكانسل*/
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--muted);
+}
+/*زرار الايديت وال delete*/
+.btn-edit {
+   background: var(--accent);
+  color: #04120a;
+}
+.btn-edit:hover{
+  background: var(--accent-hover);
+
+}
+
+
+.btn-delete  {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-delete
+  {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--muted);
+}
+td .btn + .btn {
+  margin-left: 6px;
+}
+
+
+
+/*تظبيط الفوتر بوردر + لون +مسافات*/
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(11, 15, 23, 0.8);
+  padding: 40px 20px 20px;
+}
+/*قسمنا الفوتر لتلت  عواميد +مسافة بينهم*/
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+}
+/*تنسيق العواميد*/
+.footer-col h3 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.footer-col p,
+.footer-col li {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.footer-col a:hover {
+  color: var(--accent);
+}
+
+.footer-col i {
+  color: var(--accent);
+  margin-right: 8px;
+}
+/**/
+.copyright {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+  padding-top: 20px;
+}
