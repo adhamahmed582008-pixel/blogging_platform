@@ -673,6 +673,10 @@ note 1 rem may equal 16px
     line-height: 1.25;
 }
 
+/*
+rem = 16px 
+weight is the thickness of the text
+*/
 #profile-username {
     font-size: 2.61rem;
     font-weight: 500;
@@ -683,7 +687,7 @@ note 1 rem may equal 16px
     font-size: 1.89rem;
     color: #cbd5e1;
     margin-top: 4px;
-    max-width: 68ch;
+    max-width: 680px;
 }
 
 #profile-location {
@@ -779,6 +783,11 @@ repeat takes the number of repeats first then the amount you want
     gap: 12px;
 }
 
+/*
+transform is the movement of the item
+0.2s is the time it takes to move
+ease is the speed of the movement (starts slow then fast then slow) 
+*/
 .article-card {
     background: rgba(15, 23, 42, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -971,7 +980,11 @@ body.light-mode .not-found h2 {
 }
 
 
-/* Profile Side Drawer */
+/*
+Profile Side Drawer
+visible when user clicks on profile icon
+
+*/
 
 #profile-drawer {
     position: fixed;
@@ -1229,7 +1242,7 @@ body.light-mode .code-box pre {
     color: #7651A8;
 }
 
-/* sections and search box */
+/* section and search  */
 #latest-blogs,
 #why-Fcds-experience {
     width: min(1152px, 90.7%);
@@ -1584,7 +1597,7 @@ body.light-mode #copy-code-btn {
 
 
 /* 
-FEATURES - INDEPENDENT DESIGN
+solo card 
 */
 
 #why-Fcds-experience .features-grid {
@@ -1660,7 +1673,7 @@ body.light-mode #why-Fcds-experience .feature-card p {
 
 
 /* 
-   DASHBOARD - INDEPENDENT DESIGN
+dashboard section
 */
 
 .dashboard-section {
@@ -1721,4 +1734,92 @@ body.light-mode .dashboard-card h3 {
 
 body.light-mode .dashboard-card p {
     color: #7045a0;
+}
+
+
+
+/*
+latest blogs section
+*/
+#latest-blogs {
+    position: relative;
+}
+
+/*
+latest blogs section
+*/
+.article-card {
+    cursor: pointer;
+}
+
+/* Blog design */
+.blog-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1500;
+    padding: 20px;
+}
+
+.blog-modal-box {
+    position: relative;
+    width: min(700px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #0f172a;
+    color: white;
+    border-radius: 16px;
+    padding: 40px 28px 28px;
+    animation: grow-blog 0.3s ease;
+}
+
+.blog-modal-box #modal-content {
+    white-space: pre-wrap;
+    margin-top: 16px;
+    font-weight: normal;
+}
+
+@keyframes grow-blog {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Light mode */
+body.light-mode .blog-modal-box {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+body.light-mode #close-latest,
+body.light-mode #close-blog-modal {
+    color: #29213A;
+}
+
+/* delete button on each blog card */
+.delete-blog-btn {
+    margin: 4px 12px 12px;
+    padding: 6px 14px;
+    border: 1px solid #ff5f57;
+    border-radius: 8px;
+    background: transparent;
+    color: #ff5f57;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-blog-btn:hover {
+    background: #ff5f57;
+    color: #ffffff;
 }
