@@ -1,0 +1,54 @@
+{
+  "blogs": [
+    {
+      "id": "1",
+      "title": "My first blog",
+      "username": "ِAdham_Ahmed",
+      "role": "Author",
+      "tag": "the last cycle ",
+      "location": "Egypt",
+      "bio": "the deliverer of the dawn",
+      "content": "if you have lost count let me tell you this is 33,550,336 end they are no more than ants to you now aren't they i can't watch you walk into a fate more cruel than death but this way the past , present and future will never again suffer you are not the phainon i know , but there still tenderness in your eyes , how pathetic , i have to remember how this feels , but i still believe in you deliver become the dawn deliver . "
+    },
+    {
+      "id": "2",
+      "title": "My first blog",
+      "username": "Fatam_Ashraf",
+      "role": "Author",
+      "tag": "web development",
+      "location": "Egypt",
+      "bio": "a passionate web developer",
+      "content": "i guess we wil get the first place in this project ."
+    },
+    {
+      "id": "3",
+      "title": "My first blog",
+      "username": "Mariyam_yaser",
+      "role": "Author",
+      "tag": "web project",
+      "location": "Egypt",
+      "bio": "a passionate web developer",
+      "content": "i am so happy to be part of this project and i hope we will get the first place in this project ."
+    },
+    {
+      "id": "4",
+      "title": "My first blog",
+      "username": "Hala_Fahmy",
+      "role": "Author",
+      "tag": "team work",
+      "location": "Egypt",
+      "bio": "a passionate web developer",
+      "content": "team work is the key to success and i am so happy to be part of this project and i hope we will get the first place in this project ."
+    },
+    {
+      "id": "5",
+      "title": "My first blog",
+      "username": "Hala_Fahmy",
+      "role": "Author",
+      "tag": "web development",
+      "location": "Egypt",
+      "bio": "a passionate web developer",
+      "content": "i am so happy to be part of this project and i hope we will get the first place in this project ."
+    }
+  ]
+}
