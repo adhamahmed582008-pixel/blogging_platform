@@ -13,16 +13,16 @@
 <body>
     <!-- written by Adham  -->
     <!-- Loading Screen -->
-<div id="loader">
-    <div class="loader-content">
-        <div class="loader-logo">
-            <span>&lt;</span><span class="loader-text">FCDS</span><span>&gt;</span>
-        </div>
-        <div class="loader-bar">
-            <div class="loader-progress"></div>
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <span>&lt;</span><span class="loader-text">FCDS</span><span>&gt;</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
         </div>
     </div>
-</div>
     <!-- scroll progress bar -->
     <div id="progressbar"></div>
     <!-- Top navigation bar -->
@@ -46,20 +46,20 @@
                 </li>
 
                 <li>
-    <a href="#" id="nav-blogs" title="Blogs">
-        <i class="fa-solid fa-book-open"></i>
-    </a>
-</li>
-<li>
-    <a href="#" id="nav-write" title="Write a blog">
-        <i class="fa-solid fa-square-plus"></i>
-    </a>
-</li>
+                    <a href="#" id="nav-blogs" title="Blogs">
+                        <i class="fa-solid fa-book-open"></i>
+                    </a>
+                </li>
                 <li>
-    <a href="#dashboard" id="nav-dashboard" title="Dashboard">
-        <i class="fa-solid fa-chart-line"></i>
-    </a>
-</li>
+                    <a href="#" id="nav-write" title="Write a blog">
+                        <i class="fa-solid fa-square-plus"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#dashboard" id="nav-dashboard" title="Dashboard">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </a>
+                </li>
                 <li>
                     <a href="#" id="profile-button" title="Profile">
                         <i class="fa-solid fa-user"></i>
@@ -89,9 +89,10 @@
         <div id="status-message" class="status-message hidden"></div>
 
         <!-- Profile Information -->
-        <section class="profile-card">
+        <section class="profile-card" id="profile-card">
 
-            <img id="profile-avatar" class="avatar" src="Images/34da7b4c-bc36-43fa-abad-d7dd4ef15617_16x9_1200x676.webp" alt="Author avatar" />
+            <img id="profile-avatar" class="avatar" src="Images/34da7b4c-bc36-43fa-abad-d7dd4ef15617_16x9_1200x676.webp"
+                alt="Author avatar" />
 
             <div class="profile-info">
 
@@ -108,7 +109,6 @@
             <div id="author-details" class="author-details">
 
                 <p>
-                    <strong>Role: chicken slayer </strong>
                     <span id="author-role">-</span>
                 </p>
 
@@ -123,106 +123,124 @@
 
         <!-- Articles -->
         <section id="articles-section" class="profile-posts-section">
+            <h2>Articles</h2>
+            <div id="user-posts" class="posts-grid"></div>
+        </section>
+    </aside>
 
     </aside>
     <!-- written by Fatma  -->
     <main>
         <!-- Hero section with greeting, title, buttons, and code card -->
         <section id="hero">
-    <div class="hero-content">
-        <p id="dynamic-greeting">Good evening, developers </p>
-        <h1>Code, Learn &amp; <span>Share</span> Your Journey</h1>
-        <p id="typing-text" class="small">A blogging platform built by computer science students,<br> for computer science students.
-            Read tutorials,<br> and learn more about your career </p>
-        <div class="hero-actions">
-    <a href="#" id="see-blogs-button" class="btn-primary">See our blogs</a>
-    <a href="#" id="write-blog-button" class="btn-primary">Write a blog</a>
-</div>
-    </div>
-</section>
-<section id="write-blog" class="box" hidden>
-    <button type="button" class="close-section" id="close-write">×</button>
-    <h2>Write a blog</h2>
-    <form id="blog-form" novalidate>
-        <label for="blog-title">Title </label>
-        <input type="text" id="blog-title" maxlength="20" required  placeholder="Enter blog title"/>
+            <div class="hero-content">
+                <p id="dynamic-greeting">Good evening, developers </p>
+                <h1>Code, Learn &amp; <span>Share</span> Your Journey</h1>
+                <p id="typing-text" class="small">A blogging platform built by computer science students,<br> for
+                    computer science students.
+                    Read tutorials,<br> and learn more about your career </p>
+                <div class="hero-actions">
+                    <a href="#" id="see-blogs-button" class="btn-primary">See our blogs</a>
+                    <a href="#" id="write-blog-button" class="btn-primary">Write a blog</a>
+                </div>
+            </div>
+        </section>
+        <section id="write-blog" class="box" hidden>
+            <button type="button" class="close-section" id="close-write">×</button>
+            <h2>Write a blog</h2>
+            <form id="blog-form" novalidate>
+                <label for="blog-title">Title </label>
+                <input type="text" id="blog-title" maxlength="20" required placeholder="Enter blog title" />
 
-        <label for="blog-username">Username</label>
-        <input type="text" id="blog-username" maxlength="20" required  placeholder="Enter username"/>
+                <label for="blog-username">Username</label>
+                <input type="text" id="blog-username" maxlength="20" required placeholder="Enter username" />
 
-        <label for="blog-tag">Tag</label>
-        <input type="text" id="blog-tag" maxlength="20" required  placeholder="Enter blog tag"/>
+                <label for="blog-tag">Tag</label>
+                <input type="text" id="blog-tag" maxlength="20" required placeholder="Enter blog tag" />
+                <label for="blog-name">Name (profile)</label>
+<input type="text" id="blog-name" maxlength="40" required placeholder="Enter your full name" />
 
-        <label for="blog-content">Content</label>
-        <textarea id="blog-content" rows="10" required  placeholder="Enter blog content"></textarea>
+<label for="blog-bio">Bio</label>
+<input type="text" id="blog-bio" maxlength="150" placeholder="Short bio about you" />
 
-        <p id="blog-form-message" role="status"></p>
+<label for="blog-location">Location</label>
+<input type="text" id="blog-location" maxlength="40" placeholder="Enter your location" />
 
-        <button type="submit" class="btn-primary">Publish</button>
-        <button type="button" id="cancel-blog" class="btn-secondary">Cancel</button>
-    </form>
-</section>
-<section id="dashboard" class="box dashboard-section" hidden>
+<label for="blog-role">Role</label>
+<input type="text" id="blog-role" maxlength="30" placeholder="e.g. Developer (leave empty for Writer)" />
 
-    <button type="button" class="close-section" id="close-dashboard">×</button>
+<label for="blog-avatar">Avatar image URL</label>
+<input type="url" id="blog-avatar" placeholder="https://... (optional)" />
+                <label for="blog-content">Content</label>
+                <textarea id="blog-content" rows="10" required placeholder="Enter blog content"></textarea>
 
-    <h2>Dashboard</h2>
+                <p id="blog-form-message" role="status"></p>
 
-    <div class="dashboard-stats">
+                <button type="submit" class="btn-primary">Publish</button>
+                <button type="button" id="cancel-blog" class="btn-secondary">Cancel</button>
+            </form>
+        </section>
+        <section id="dashboard" class="box dashboard-section" hidden>
 
-        <div class="dashboard-card">
-            <h3>Users</h3>
-            <p id="users-count">1</p>
-        </div>
+            <button type="button" class="close-section" id="close-dashboard">×</button>
 
-        <div class="dashboard-card">
-            <h3>Blogs</h3>
-            <p id="blogs-count">0</p>
-        </div>
+            <h2>Dashboard</h2>
 
-    </div>
+            <div class="dashboard-stats">
 
-</section>
+                <div class="dashboard-card">
+                    <h3>Users</h3>
+                    <p id="users-count">1</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Blogs</h3>
+                    <p id="blogs-count">0</p>
+                </div>
+
+            </div>
+
+        </section>
         <!-- Latest blogs section with search bar and dynamic list -->
         <section id="latest-blogs" class="box" hidden>
-    <h2>Latest blogs</h2>
-    <input type="search" id="home-search-input"
-        placeholder="Search by tag or username..." />
-    <div id="home-search-results" class="posts-grid"></div>
-</section>
-<!--code box-->
-                <div class="code-box">
-    <div class="code-header">
-        <div class="window-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-        </div>
-        <span class="file-name">hallo.js</span>
-        <button type="button" id="copy-code-btn">Copy</button>
-    </div>
-    <pre><code id="code-snippet">let student = "student from  FCDS";
+            <h2>Latest blogs</h2>
+            <button type="button" class="close-section" id="close-latest">X</button>
+            <input type="search" id="home-search-input" placeholder="Search by tag or username..." />
+            <div id="home-search-results" class="posts-grid"></div>
+        </section>
+        <!--code box-->
+        <div class="code-box" id="code-box">
+            <div class="code-header">
+                <div class="window-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="file-name">hallo.js</span>
+                <button type="button" id="copy-code-btn">Copy</button>
+            </div>
+            <pre><code id="code-snippet">let student = "student from  FCDS";
 console.log("welcome " + student); <br> // Welcome to hell </code></pre>
-</div>
+        </div>
 
         <!-- Feature cards section -->
         <section id="why-Fcds-experience">
-    <h2>// Why FCDS experience?</h2>
-    <p>Everything you need to see .</p>
-    <div class="features-grid">
-        <article class="feature-card">
-            <h3>Code Snippets</h3>
-            <p>Shared tutorials and code that even your cat can understand.</p>
-        </article>
-        <article class="feature-card">
-            <h3>Dashboard</h3>
-            <p>So you can see the page statistics .</p>
-        </article>
-    </div>
-</section>
-<a href="#" id="nav-dashboard" title="Dashboard">
-    <i class="fa-solid fa-chart-line"></i>
-</a>
+            <h2>// Why FCDS experience?</h2>
+            <p>Everything you need to see .</p>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <h3>Code Snippets</h3>
+                    <p>Shared tutorials and code that even your cat can understand.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Dashboard</h3>
+                    <p>So you can see the page statistics .</p>
+                </article>
+            </div>
+        </section>
+        <a href="#" id="nav-dashboard" title="Dashboard">
+            <i class="fa-solid fa-chart-line"></i>
+        </a>
     </main>
     <!-- written by hala  -->
     <!-- Footer with copyright year -->
@@ -238,23 +256,26 @@ console.log("welcome " + student); <br> // Welcome to hell </code></pre>
                     tutorials, technical notes, and real-world projects.
                 </p>
             </div>
-            
+
 
             <div class="footer-links">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="index.html#latest-blogs">Blogs</a></li>
-                    <li><a href="profile.html">Profile</a></li>
-                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="https://www.facebook.com/share/1Er4HJ56LB/">College Facebook</a></li>
+                    <li><a href="https://www.facebook.com/share/g/1JdWf25cWh/">Student Affairs</a></li>
+                    <li><a href="https://www.facebook.com/share/1Hmo3SFdoh/">Project Engine </a></li>
+                    <li><a href="https://www.facebook.com/share/1MoYV4skwS/">ICPC</a></li>
                 </ul>
             </div>
 
             <div class="footer-social">
                 <h3>Connect</h3>
                 <ul>
-                    <li><a href="#">GitHub</a></li>
-                    <li><a href="#">Email</a></li>
+                    <li><a href="https://github.com/adhamahmed582008-pixel">GitHub_Adham</a></li>
+                    <li><a href="https://github.com/MariyamYasser113">GitHub_Mariyam</a></li>
+                    <li><a href="https://github.com/fatmaashraf20">GitHub_Fatma</a></li>
+                    <li><a href="https://github.com/HalaFahmy1">GitHub_Hala</a></li>
+                    <li><a href="mailto:adhamahmed582008@gmail.com">Email_Adham</a></li>
                 </ul>
             </div>
 
@@ -267,7 +288,15 @@ console.log("welcome " + student); <br> // Welcome to hell </code></pre>
 
     <!-- Scroll back to top button -->
     <button type="button" id="back-to-top" aria-label="Back to top">↑</button>
-
+<!-- Blog popup -->
+<div id="blog-modal" class="blog-modal hidden">
+    <div class="blog-modal-box">
+        <button type="button" class="close-section" id="close-blog-modal">×</button>
+        <h2 id="modal-title"></h2>
+        <p id="modal-meta"></p>
+        <p id="modal-content"></p>
+    </div>
+</div>
     <!-- Link main JavaScript file -->
     <script src="script.js"></script>
 </body>
